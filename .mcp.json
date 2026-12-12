@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "lean-lsp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["lean-lsp-mcp==0.33.0"],
+      "env": {
+        "LEAN_LOG_LEVEL": "NONE",
+        "LEAN_MCP_DISABLED_TOOLS": "lean_build",
+        "LEAN_MCP_SCRATCH_SLOTS": "1"
+      }
+    }
+  }
+}

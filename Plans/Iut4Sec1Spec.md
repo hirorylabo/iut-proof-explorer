@@ -16,13 +16,12 @@ Date: 2026-07-19
 ## 1. Objective and source of truth
 
 Formalize Section 1, “Log-volume Estimates,” of Mochizuki’s *Inter-universal
-Teichmüller Theory IV* (`references/iut4.pdf`, pp. 9–39 of the paper), covering
+Teichmüller Theory IV* ([April 2020 version](../references/README.md), pp. 9–39), covering
 Propositions 1.1–1.8, Definition 1.9, and Theorem 1.10. The repository must also
 contain a Verso blueprint and a `leanprover/comparator` challenge/solution pair.
 
-The mathematical source of truth is the paper, checked against
-`references/iut4-section1.txt`; `references/iut4.txt` is only a searchable
-extraction. The public [`proetale`](https://github.com/chrisflav/proetale) repository is the
+The paper is the mathematical source of truth. The original working copies and
+searchable text extractions are omitted from this distribution. The public [`proetale`](https://github.com/chrisflav/proetale) repository is the
 template for the Verso and comparator infrastructure.
 
 A conditional Lean theorem must expose every imported IUT result and every

@@ -1,19 +1,82 @@
 name: Lean Action CI
 
+# Modified in IUT Proof Explorer from the lana-agents/iut workflow: manual trigger
+# only, a concurrency group, and the audit steps of .orchestra/validation.sh added.
+
 on:
-  push:
-  pull_request:
+  # The gates run in Claude cloud sessions with ./scripts/cloud_ci.sh, not on
+  # GitHub (owner's decision, 2026-12-02). This workflow runs only when someone
+  # starts it by hand from the Actions tab.
   workflow_dispatch:
+
+# A full build takes hours. Starting a new run on the same ref cancels the
+# older one that is still building.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read # Read access to repository contents
 
 jobs:
-  build:
+  build-and-audit:
     runs-on: ubuntu-latest
+    env:
+      # scripts/check_comparator_signature.sh pipes `sort` output into `comm`, which reports
+      # "not in sorted order" under any non-C collation (.orchestra/validation.sh pins it too).
+      LC_ALL: C
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # Upstream files carry historical trailing whitespace, so check only the changes under test.
+      - name: Check whitespace in the changes under test
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git diff --check "$BASE_SHA" HEAD
+          else
+            git show --check --format= HEAD
+          fi
+      - name: Trust boundary audit (paths, credentials, Lean tokens)
+        run: ./scripts/audit_trust.sh
       - uses: leanprover/lean-action@v1
         with:
           build-args: "--wfail"
+      # Same check as .orchestra/validation.sh; it needs `lake`, which lean-action installs.
+      - name: Check root module imports (Iut and Iut4Sec1)
+        run: |
+          check_root_imports() {
+            local lib="$1"
+            local root="$lib.lean"
+            local backup
+            backup="$(mktemp "${TMPDIR:-/tmp}/iut-root-imports.XXXXXX")"
+            cp "$root" "$backup"
+            if ! head -n 6 "$root" | python3 -c '
+          import re, sys
+          header = re.compile(
+              r"/-\nCopyright \(c\) \d{4} [^\n]+\. All rights reserved\.\n"
+              r"Released under Apache 2\.0 license as described in the file LICENSE\.\n"
+              r"Authors: [^\n]+\n-/\n\n\Z")
+          sys.exit(0 if header.match(sys.stdin.read()) else 1)'; then
+              echo "$root must start with the standard copyright header followed by one blank line"
+              rm -f "$backup"
+              return 1
+            fi
+            local status=0
+            tail -n +7 "$backup" > "$root"
+            lake exe mk_all --lib "$lib" --git --check || status=$?
+            cp "$backup" "$root"
+            rm -f "$backup"
+            return "$status"
+          }
+          check_root_imports Iut
+          check_root_imports Iut4Sec1
+      - name: Shell lint (no unreviewed Prop shells)
+        run: ./scripts/shell_lint.sh --ratchet
+      - name: Comparator signature check
+        run: ./scripts/check_comparator_signature.sh
+      - name: Axiom audit (Iut4Sec1, Challenge, Solution, Iut)
+        run: ./scripts/audit_axioms.sh

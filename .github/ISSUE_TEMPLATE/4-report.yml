@@ -1,0 +1,26 @@
+name: Report a reproduction
+description: Paste the record that ./scripts/local_check.sh setup printed. A failed setup is worth reporting too.
+title: "Reproduction: "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run `./scripts/local_check.sh setup` in a fresh clone, then paste the record it printed at the end (it is also in `.lake/setup/record.md`). The record names no local path, user or host. Add the time the clone took if you measured it. Without the form: `gh issue create --title "Reproduction: <machine>" --body-file .lake/setup/record.md`.
+  - type: textarea
+    id: record
+    attributes:
+      label: Setup record
+      description: The whole block from "### Setup record" to the timing table, or the error output if setup stopped before printing it. The record names no local path; remove your home directory from pasted error output.
+    validations:
+      required: true
+  - type: input
+    id: clone
+    attributes:
+      label: Clone time (optional)
+      placeholder: "e.g. 20 s for git clone"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that differed or failed (optional)
+      description: A step that stopped, a different axiom list, or a command you had to add.

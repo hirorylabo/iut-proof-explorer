@@ -1,0 +1,31 @@
+name: Report a source or attribution correction
+description: A mathematical statement, a summary or a credit that should change. No Lean needed.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Declaration or file, and revision
+      placeholder: Iut.WallEquiv.gap_pos at v0.1.0-beta
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: The paper section, earlier code or other work that the correction is based on.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      description: The hypothesis, summary or attribution that should be different, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: What you understood the result to establish (optional)
+      description: Helps us fix a summary that misleads.

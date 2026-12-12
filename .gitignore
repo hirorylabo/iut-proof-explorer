@@ -1,3 +1,13 @@
 /.lake
 /.cache-home
 /.pi/
+/scripts/__pycache__/
+/.claude/worktrees/
+/reports/
+/research_notes/
+.DS_Store
+
+# Keep personal reading copies out of source distributions.
+/references/iut4.pdf
+/references/iut4.txt
+/references/iut4-section1.txt

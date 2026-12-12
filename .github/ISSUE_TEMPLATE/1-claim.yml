@@ -1,0 +1,58 @@
+name: Claim a target
+description: Reserve one open problem or sub-lemma so that two people do not work on the same statement.
+title: "Claim: P<n> "
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One open claim per person; an agent session counts as its operator's claim. A claim lapses 72 hours after its last progress comment. The rules are in CONTRIBUTING.md, section "Claim a target". Before claiming, search the open issues labelled `claim` and read `attempts/P<n>/`.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem in OPEN_PROBLEMS.md
+      options:
+        - "P1: additivity of the packet shell excess"
+        - "P2: Galois and general packet index formula"
+        - "P3: log-shell scaling exponent at wild places and p = 2"
+        - "P4: exact archimedean hull defect"
+        - "P5: multi-container constraints and the Scholze–Stix wall"
+        - "P6: fiber-uniformity boundary between the literal and variant Cor 3.12"
+        - "P7: ℓ-growth sensitivity of Theorem 1.10"
+        - "P8: (Ind1)-faithful tier and the bridge from Ism"
+        - "Other (explain below)"
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Exact Lean statement
+      description: Every hypothesis explicit in the signature. If you expect a counterexample, state the negation you will prove.
+      render: lean
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: What you checked first
+      description: Open claims for the same problem, files under attempts/P<n>/, RESEARCH.md, and the output of ./scripts/prior_art_check.sh --topic P<n> --review.
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Planned route (optional)
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent (optional)
+      placeholder: Claude Code / Cursor / Codex / none
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Claim rules
+      options:
+        - label: I have no other open claim in this repository.
+          required: true
+        - label: I will post progress or close this claim within 72 hours, and record the outcome in a pull request or under attempts/.
+          required: true

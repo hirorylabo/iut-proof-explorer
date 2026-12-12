@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: LANA Project
+Authors: LANA Project; modified in IUT Proof Explorer (WallEquiv imports added)
 -/
 
 import Iut.Abc.Classical
@@ -752,7 +752,18 @@ import Iut.Wall.QPilotRegion
 import Iut.Wall.Rss
 import Iut.Wall.Scaling
 import Iut.WallEquiv.Basic
+import Iut.WallEquiv.ContainerAndWall
 import Iut.WallEquiv.Forms
 import Iut.WallEquiv.Gap
+import Iut.WallEquiv.Ind2Fidelity
+import Iut.WallEquiv.Ind2Orbit
+import Iut.WallEquiv.Ind2Tiers
+import Iut.WallEquiv.IsmLinear
+import Iut.WallEquiv.IsmLog
+import Iut.WallEquiv.IsmNorm
+import Iut.WallEquiv.IsmStatements
 import Iut.WallEquiv.NonDerivable
+import Iut.WallEquiv.PadicSmul
+import Iut.WallEquiv.Synthesis
+import Iut.WallEquiv.Unexplored
 import Iut.WallEquiv.VcI

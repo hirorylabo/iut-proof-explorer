@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file. For the scope of these Lean results, see README.md. Include the source revision when citing a specific check."
+type: software
+title: "IUT Proof Explorer"
+version: 0.1.0-beta
+# Original beta build date. See RELEASE_NOTES.md for the source snapshot date.
+date-released: "2026-12-08"
+license: Apache-2.0
+authors:
+  - name: "IUT Proof Explorer contributors"
+repository-code: "https://github.com/hirorylabo/iut-proof-explorer"
+abstract: "An independent Lean 4 research fork of lana-agents/iut. It studies how the choice of local automorphisms and hypotheses changes the log-volume inequalities in the formalization of Inter-universal Teichmuller theory. It does not verify IUT, and it does not prove the ABC conjecture."
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - inter-universal Teichmuller theory
+references:
+  - type: software
+    title: "iut"
+    authors:
+      - name: "LANA Project"
+    repository-code: "https://github.com/lana-agents/iut"
+    license: Apache-2.0
+    notes: "The upstream project on which IUT Proof Explorer is built, from commit b4a9966ffe09b5019b57e05b2497972b22799e4a."

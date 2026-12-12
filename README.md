@@ -1,4 +1,143 @@
-# iut
+# IUT Proof Explorer
+
+[日本語ガイド](docs/ja.md) · [Review the two gap theorems](.github/README.md) · [Open problems](OPEN_PROBLEMS.md) · [Release notes](RELEASE_NOTES.md) · [How to cite](CITATION.cff) · [Apache-2.0](LICENSE)
+
+IUT Proof Explorer studies how the choice of local automorphisms changes a log-volume gap in a Lean 4 model of inter-universal Teichmüller theory (IUT). This independent fork adds [eleven modules](RESEARCH.md#source-headers-of-the-added-modules) to the [LANA baseline](https://github.com/lana-agents/iut/tree/b4a9966ffe09b5019b57e05b2497972b22799e4a). The initial Θ-data, IUT IV §1 and the conditional ABC implication come from upstream. [Attribution](NOTICE)
+
+**Beta source snapshot · 2026-12-12.** The Lean sources and dependency pins match `v0.1.0-beta`. Lean and Mathlib are pinned to `v4.32.0`. Read the [kernel and cache limitations](RELEASE_NOTES.md#known-limitations) before interpreting a successful run.
+
+## Review a result
+
+For every `D : InitialThetaData` in the formalization, the enlarged `tensorAut` family gives [a positive gap](Iut/WallEquiv/Ind2Orbit.lean#L1624-L1628). Restricting to automorphisms that preserve each open sublattice of the log-shell gives [zero for that family](Iut/WallEquiv/Ind2Fidelity.lean#L299-L301). The paper-to-model comparison remains open here. See [Problem 8(c)](OPEN_PROBLEMS.md#p8) and [related work on fixed coordinates](prior-art/reviews.md#p8-fixed-ism).
+
+**The ABC statement is conditional.** [`Iut.abc_of_cor312Variant`](Comparator/Solution.lean) proves `Iut.Cor312VariantHolds → _root_.ABC`. Its hypothesis, the general `Wall` and `Wall.SSIneq` statements and unconditional ABC remain open here. Results on `Thm311Package`, `MultiContainer`, `EtaAlg` and `LogThetaLattice` concern those formal models. This project does not verify IUT. [Literature and scope](formalization.yaml)
+
+## Run a small example or contribute a lemma
+
+Use a Git checkout. The following example needs Git and [elan](https://github.com/leanprover/elan). If you already have a checkout, start at the `export` line. A source archive also works for this small example after unpacking.
+
+```sh
+git clone https://github.com/hirorylabo/iut-proof-explorer.git
+cd iut-proof-explorer
+export XDG_CACHE_HOME="$PWD/.cache-home"
+lake exe cache get
+lake env lean Iut4Sec1/Combinatorics/RangeAverages.lean
+```
+
+If you received the standalone Git bundle, replace the first command with `git clone iut-proof-explorer-2026-12-12.bundle iut-proof-explorer`. This creates a working checkout with the source history for the snapshot. The optional prebuilt outputs are distributed separately.
+
+Exit code 0 checks the two arithmetic identities in the example. To reproduce the research results, follow [Setup](#setup) and [inspect both declarations](.github/README.md#reproduce-the-two-results). Record `git rev-parse HEAD` for reproducibility.
+
+**Checking from source.** In a separate clean clone without restored project outputs, run `IUT_AUDIT_JOBS=2 ./scripts/cloud_ci.sh --full HEAD`. This still uses the Mathlib cache. It builds the LANA libraries and this project, then runs the audits. Allow several hours and substantially more disk space than for setup. [Measurements](Plans/LocalBuildAcceleration.md)
+
+**Contributing.** Check [prior work](PRIOR_ART.md), [attempts](attempts/README.md) and open claims. [Claim one target](CONTRIBUTING.md#claim-a-target) for 72 hours before writing a proof. Counterexamples and source corrections are welcome. Human and agent-assisted submissions follow the [same review criteria](CONTRIBUTING.md).
+
+<a id="quick-start-contribute-a-lemma-in-one-agent-session"></a>
+
+<details>
+<summary>Optional starter prompt for a coding agent</summary>
+
+```text
+You are contributing to IUT Proof Explorer, a Lean 4 (v4.32.0 + Mathlib) research
+repository. Your goal for this session is ONE verified lemma or ONE verified counterexample.
+
+1. Read AGENTS.md first and follow it strictly. Then read OPEN_PROBLEMS.md, and skim
+   RESEARCH.md and attempts/P<n>/ so you do not repeat known dead ends. Run
+   ./scripts/prior_art_check.sh --topic P<n> --review and read PRIOR_ART.md for your problem so
+   you do not redo work that already exists in another repository.
+2. Pick one problem from OPEN_PROBLEMS.md, or one sub-lemma of it, that fits in this
+   session and that no open issue labelled `claim` holds. Before writing any proof, state
+   the exact Lean theorem you will prove, with every hypothesis explicit in the signature,
+   and open (or ask your operator to open) a claim issue with that statement.
+3. Hard rules: never use sorry, admit, axiom, constant, native_decide, ofReduceBool, implemented_by or unsafe,
+   not even in comments. Never modify InitialThetaData, Wall, Wall.SSIneq,
+   Corollary312Variant, Cor312VariantHolds, Comparator/, LICENSE, or scripts/.
+4. Put new code in a new file (Apache-2.0 header, imported from Iut.lean). Once per
+   clone, run IUT_SETUP_BUILD=0 ./scripts/local_check.sh setup. Verify with:
+     lake env lean <your file>
+     #print axioms <your theorem>   -- must be only [propext, Classical.choice, Quot.sound]
+     ./scripts/local_check.sh       -- build, trust and axiom checks of the changed files
+   Remove the temporary #print axioms line before committing.
+5. If the target statement turns out to be false, prove the counterexample in Lean
+   instead. That counts as a result.
+6. If you run out of budget, stop cleanly. Copy attempts/TEMPLATE.md to
+   attempts/P<n>/<date>-<slug>.md with the exact goal state, what you tried, and why it
+   failed, so the next agent can continue. Comment on the claim issue with a link to it.
+7. Finish with a short report: theorem names, hypotheses, #print axioms output, whether
+   the result covers every genuine InitialThetaData or only a formal model, and what
+   remains open. Never claim this proves IUT, Wall, SSIneq, or ABC.
+```
+
+</details>
+
+<a id="start-on-a-mac"></a>
+
+## Setup
+
+Install Git, elan, curl, tar, zstd and Python 3. On Apple silicon use a native arm64 shell. Install the Xcode Command Line Tools and [Homebrew](https://brew.sh) if needed, then run `brew install elan-init zstd` and `elan-init -y --default-toolchain none` once. Linux users can install the same tools through their distribution and [elan](https://github.com/leanprover/elan). Windows has not been tested.
+
+Allow about 2 GB of downloads, 12 GiB of free space with the pinned Lean toolchain, or 16 GiB without it. From the repository root run
+
+```sh
+IUT_SETUP_BUILD=0 ./scripts/local_check.sh setup
+```
+
+Setup fetches the Mathlib cache and the `lake-cache` release, verifies the archives against their SHA-256 manifest, runs `lake build --no-build` and prints the axioms of both theorems. An up-to-date checkout skips the download. The command above fails if targets are stale. To allow a potentially hours-long build of missing targets, use `./scripts/local_check.sh setup` without the environment variable.
+
+A fresh Ubuntu 24.04 x86_64 clone with the toolchain installed took 2 min 34 s after the December 9 cache refresh. All 12,395 jobs were current. On December 12, setup in a fresh local M1 clone took 3 min 49 s with the same archives and zero rebuilds. Both runs used authenticated downloads. [Run records](RESEARCH.md#refreshed-release-outputs-and-a-fresh-linux-clone-2026-12-09)
+
+The installer needs access to the GitHub release. A private staging copy requires an authorized GitHub CLI login. An account is unnecessary when both the repository and release are public. A restored `.olean` file is reused without a kernel recheck.
+
+For a [reproduction report](https://github.com/hirorylabo/iut-proof-explorer/issues/new?template=4-report.yml), review `.lake/setup/record.md` and include it with your result. If setup stopped earlier, redact personal paths and credentials from any logs you share.
+
+**Coding agents.** Read [AGENTS.md](AGENTS.md) first. Claude Code skills are in [`.claude/skills/`](.claude/skills/). The optional [`.mcp.json`](.mcp.json) runs `lean-lsp-mcp==0.33.0` via `uvx`. Review it before enabling the project server.
+
+## What IUT Proof Explorer Adds
+
+IUT Proof Explorer investigates unexplored proof paths, structural obstructions, and exact local-global estimates around `Iut.Wall`, `Iut.WallEquiv`, and `Iut.Concrete` without duplicating upstream's MR0–MR30 multiradial reconstruction roadmap ([`Iut/Multiradial/ROADMAP.md`](Iut/Multiradial/ROADMAP.md)).
+
+### Key New Lean-Verified Results (`Iut/WallEquiv/`)
+
+All new theorems depend **only** on `[propext, Classical.choice, Quot.sound]`, add zero `sorry`/`admit`/non-standard axioms, and introduce zero unreviewed `Prop`-field structures:
+
+1. **Exact `(Ind2)` Orbit Hull, Closed Form, Positivity & Bounds (`Iut/WallEquiv/Ind2Orbit.lean`)**:
+   - `LocalConstruct.leastHull_orbitUnion_incl`: for every prime `p`, a tuple of places over `p`, and nonzero `y` in the indicated factor, `hull(⋃_{φ ∈ tensorAut} φ(incl_l(y) · ⊗𝓘)) = p^{κ(y)} · hull(⊗𝓘)`, where `κ(y) = logShellExp w y` is the maximal `ℤ_p`-lattice scaling exponent.
+   - `WallEquiv.ind2Term_eq`: exact closed form `ind2Term D i p c = (ord_p(q_v^{j²}) − κ) · log p` (formalizing in Lean on `lana-agents/iut` definitions the closed-form formula derived on paper in `turahigashi/iut-explicit-initial-theta`, `ind2-gap`, Zenodo 24039377).
+   - `WallEquiv.ind2Term_eq_zero_iff` / `ind2Term_eq_zero_iff_smul_logShell_eq` / `ind2Term_eq_zero_of_unramified`: exact iff vanishing criteria and unconditional vanishing at odd unramified places (including good places over mixed-profile bad primes); plus `ind2Term_two_unramified` (`∈ {0, log 2, 2 log 2}` at `p = 2`).
+   - `WallEquiv.ell_dvd_ramIdx_of_bad`, `WallEquiv.ind2Term_pos_of_isBadK`, `WallEquiv.ind2Term_ge_of_isBadK`, `WallEquiv.gap_pos`: for **every genuine `InitialThetaData` `D`**, `D.ℓ ∣ ramIdx D.Kt v` at every bad place, `ind2Term ≥ log p / (2ℓ[F:ℚ]) > 0`, and **`0 < gap D` unconditionally** (under the project's enlarged `tensorAut`).
+   - `WallEquiv.gap_le_sum_log_add` & `WallEquiv.gap_le_sum_log_of_tame`: explicit upper bounds on `gap D` independent of `ord_w(q_w)`.
+2. **Indeterminacy Group Hierarchy & Generalized `ScalarScale` (`Iut/WallEquiv/Ind2Tiers.lean`, `Iut/WallEquiv/Unexplored.lean`)**:
+   - Falsified the naive chain `unitScalarAut ⊆ fieldAut` (`not_unitScalarAut_subset_fieldAut`: `−1 ∈ unitScalarAut ∖ fieldAut` and `unitScalarAut ∩ fieldAut = {id}`); proved the exact diamond `tier_chain`: `unitScalarAut ∪ fieldAut ⊆ fieldUnitAut ⊆ tensorAut ⊆ latticeAut`.
+   - `norm_algEquiv_completion_eq` & `gapField_eq_zero` / `gapUnitScalar_eq_zero` / `gapFieldUnit_eq_zero`: `ind2TermWith` and `gapWith` vanish **identically** at every finite prime for `unitScalarAut`, `fieldAut`, and `fieldUnitAut`. The strict separation (`exists_tensorAut_not_fieldUnitAut_of_gap_ne_zero`) compares those families inside the formalization. Relating the combined (Ind1) and (Ind2) actions in the papers to the enlarged family is an open problem.
+   - Generalized `ScalarScale` (`ind2Term_eq_zero_of_scaleElt_eq_mul`, `leastHull_thetaWith_eq_of_sandwich`, `scalarScale_of_qroot`) and proved `gap_eq_zero_iff_ind2Term` + `ind2Term_le_ind2TermLit` (ruling out the literal `(Ind1)`-union as a gap-closing shortcut).
+3. **Global Container Lower Bound, Bounded Non-Derivability & Non-`ThetaShift` Walls (`Iut/WallEquiv/ContainerAndWall.lean`)**:
+   - `ContainerAndWall.logVol_hull_vcI_ge` & `logVol_hull_vcI_nonneg` & `logVol_hull_vcI_pos`: proved `((ℓ* + 3)/2) · log π ≤ logVol D (hullOf D (vcI D))` (hence `0 < logVol D (hullOf D (vcI D))`) for **every genuine `InitialThetaData` `D`**, discharging the previously unformalized lower bound noted in `NonDerivable.lean`.
+   - `NonDerivable.bounded_nonDerivability`, `xi_forced_iff_linear`, `var_forced_iff_linear`: even with `0 ≤ V` and an IUT IV upper estimate `R ≤ C − s'·a` (`0 < s' < s`) enforced (`IsBoundedPackage`), `Xi` (`⇔ SS`) and `Var` remain non-derivable; a linear coupling `κ·a ≤ V` forces them iff `κ ≥ s − 1`.
+   - `Wall.shiftAlg`, `exists_lgpLaw_wall_iff_variant`, `exists_wall_not_thetaShift`: `ThetaShift` is the exact dividing line in the `EtaAlg` model between `SSIneq` and `Corollary312Variant` among `LGPLaw` + `SHESides` + `Multiradial` + `IPL` algorithms.
+   - `NonDerivable.exists_package_rowWall_not_var` (`Unexplored.lean`): one-sided Kummer drift `k = s − 1` (`0 ≤ V`) does not yield `Var`.
+4. **Consequences of `gap_pos` Across the Modules (`Iut/WallEquiv/Synthesis.lean`)**:
+   - `Synthesis.not_forall_ind2Term_eq_zero_of_bad`, `not_forall_scalarScale_of_bad`, `not_scalarScale_of_isBadK`: the hypotheses of `ss_iff_variant_of_ind2Term` and `ss_iff_variant_of_scalarScale` never hold for genuine `D`.
+   - `Synthesis.ss_imp_variant_lt`: `SSIneq D → −|log q| < −|log Θ|` (strict); `gapField_lt_gap`, `gapFieldUnit_lt_gap`, `exists_tensorAut_not_fieldUnitAut`: the tier separation is strict.
+   - `Synthesis.shiftMax_eq_gap_sub`, `not_thetaShift_shiftAlg_shiftMax`, `exists_lgpLaw_wall_not_thetaShift_iff_variant`, `not_apt_shiftAlg`: the algorithm realizing the variant is never `ThetaShift`, and every `shiftAlg` violates (C9) APT.
+   - `Synthesis.gap_lt_rhs_add`, `summary`: `0 < Δ(D) < −|log Θ| + s·|log q|`, combining `gap_pos`, `gapField_eq_zero`, and `logVol_hull_vcI_pos`.
+5. **Stability under open sublattices (`Iut/WallEquiv/Ind2Fidelity.lean`).** For the factor automorphisms satisfying `OpenStable`, the induced gap is zero (`Ind2Fidelity.gapOpenStable_eq_zero`); such an automorphism is a `ℤ_p`-scalar (`exists_eq_smul_of_openStable`), and the tier's gap is strictly below `gap D` (`gapOpenStable_lt_gap`). The formal bridge from the paper's `Ism` action to `OpenStable` remains open. Separately, Urahigashi's Theorem 7.1 (Zenodo 10.5281/zenodo.24572663, not checked here) proposes that the combined (Ind1) and (Ind2) maps reach the `tensorAut` hull at small places. Neither comparison is formalized, so these results do not decide whether the positive gap of `gap_pos` reflects IUT III or the enlarged family. [Lean proof](Iut/WallEquiv/Ind2Fidelity.lean) · [Problem 8](OPEN_PROBLEMS.md#problem-8-an-ind1-faithful-tier-and-the-formal-bridge-from-ism)
+6. **`Ism` and the open sublattices of the log-shell (`Iut/WallEquiv/IsmNorm.lean`, `IsmLog.lean`, `IsmLinear.lean`).** These modules cover part of Problem 8(c). For `K` finite over `ℚ_p` and `ι ∈ Multiradial.PrimeStrip.Ism p K`, `ι` maps every finite-index subgroup of `latticeH p K ⊤` onto itself (`IsmNorm.map_eq_of_relIndex_ne_zero`, from norm maps and the existence theorem in the pinned `lana-agents/local-class-field-theory`). Such an `ι` lies in upstream's `Reconstruction.Ism` (`IsmLog.toRec_mem_Ism`), and upstream's `ismLogEquiv` maps every additive subgroup between `p^n·𝓘_K` and `𝓘_K` into itself (`IsmLog.ismLogEquiv_mem_of_le`). It is also `ℚ_p`-linear on `K` (`IsmLinear.ismLogEquiv_smul`); the continuity this needs is derived from that stability, not assumed. Minamide–Tsujimura prove the stronger `Ism(G_K) = ℤ_p^×` on paper; new here is only the Lean proof on upstream's definitions. The comparison with `Factor` (step 4) and the resulting zero gap for the image of (Ind2) are stated in `Iut/WallEquiv/IsmStatements.lean` but not proved, so `gapOpenStable_eq_zero` does not yet apply formally to (Ind2). [Lean proofs](Iut/WallEquiv/IsmLinear.lean) · [Statements](Iut/WallEquiv/IsmStatements.lean) · [Research log, Phases 6 to 8](RESEARCH.md#4-research-phases--lean-verified-results)
+
+### Project Documentation for Contributors & AI Agents
+
+- [`AGENTS.md`](AGENTS.md) — rules, honesty boundaries, and verification gates for AI agents
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — contribution standards for mathematicians and Lean developers
+- [`ROADMAP.md`](ROADMAP.md) — research tracks separated from upstream MR0–MR30
+- [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) — self-contained open problems with theorem targets and verification steps
+- [`RESEARCH.md`](RESEARCH.md) — chronological research log, deduplication survey, failed routes, and audit history
+- [`attempts/`](attempts/README.md) — one file per attempt since 2026-12-06, including partial and failed ones
+- [External work by open problem](PRIOR_ART.md) — browse reusable results, compare upstream changes and discover new repositories. [Recent decisions](prior-art/reviews.md)
+
+---
+
+# iut (Upstream Trunk Documentation)
+
+> Historical documentation for the [pinned upstream baseline](https://github.com/lana-agents/iut/tree/b4a9966ffe09b5019b57e05b2497972b22799e4a). For current fork results, setup and review, use the sections above.
 
 Inter-universal Teichmüller theory: the ABC/IUT trunk.
 
@@ -971,6 +1110,13 @@ Corollary 3.12 variant/literal and ABC — with the equivalences proved in the m
 (`variant_of_ss`, `variant_iff`, `classicalABC_of_ss`); table in
 [`Iut/WallEquiv/README.md`](Iut/WallEquiv/README.md). Not imported by the comparator challenge.
 
+In IUT Proof Explorer, this directory also contains the eleven modules added by this fork
+(listed in [`NOTICE`](NOTICE); see the top-level summary and [`RESEARCH.md`](RESEARCH.md)). The upstream notes [`Iut/WallEquiv/README.md`](Iut/WallEquiv/README.md)
+and [`Iut/WallEquiv/VcI.md`](Iut/WallEquiv/VcI.md) predate these modules and are kept unchanged:
+where they call the value of the (Ind2)-terms, the sign of `Δ(D)` beyond `≥ 0`, or a global
+`0 ≤ V` open, see `WallEquiv.ind2Term_eq`, `WallEquiv.gap_pos`, and
+`ContainerAndWall.logVol_hull_vcI_nonneg`.
+
 ## Classical number theory for [FrdI] Thm 6.4(iii), (iv) (`Iut/NumberTheory`, FRD64)
 
 Mathlib-only, Mathlib-style (upstream candidates), independent of the rest of `Iut`:
@@ -1063,11 +1209,13 @@ Lean 4 project pinned to `leanprover/lean4:v4.32.0` with Mathlib at `v4.32.0`.
 ## Build and audits
 
 Install [elan](https://github.com/leanprover/elan); it selects the Lean version pinned by
-`lean-toolchain`. Then run from the repository root:
+`lean-toolchain`. Then run from the repository root (set `XDG_CACHE_HOME="$PWD/.cache-home"` if `$HOME` is read-only):
 
 ```bash
+export XDG_CACHE_HOME="$PWD/.cache-home"
 lake exe cache get
-lake build
+lake build --wfail
+./scripts/shell_lint.sh --ratchet
 ./scripts/check_comparator_signature.sh
 ./scripts/audit_trust.sh
 ./scripts/audit_axioms.sh
@@ -1092,6 +1240,10 @@ a change is complete:
   warnings as errors (`lake build --wfail`).
 
 Run it locally with `bash .orchestra/validation.sh`.
+
+In IUT Proof Explorer, `./scripts/cloud_ci.sh` runs the whitespace check of the changes and then `validation.sh`, in a Claude cloud session before each merge. It replaces GitHub Actions, whose workflow now runs only when started by hand.
+
+A cloud session starts from an empty container, so `./scripts/lake_cache.sh ci` wraps `cloud_ci.sh`: it restores the build outputs of the LANA dependencies and of Iut from an object store, runs the gates, and saves the outputs again when they pass. Lake rebuilds only the modules whose inputs changed. The store is named by `IUT_LAKE_CACHE_URL` in the cloud environment; without it the wrapper runs `cloud_ci.sh` alone. A pull request that used the store records the commit the outputs came from, and a release is checked without it.
 
 ## Tracker
 

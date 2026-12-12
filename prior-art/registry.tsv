@@ -1,0 +1,81 @@
+# Prior-art registry for IUT Proof Explorer. One row per external repository.
+# Read by scripts/prior_art_check.sh. See PRIOR_ART.md for what each row means.
+# Columns are tab-separated. checked_sha is the last revision reviewed for all topics on this row.
+# A detected head is recorded in a review note until the registered scope has been covered.
+# reuse: base | require | port | cite | watch | skip  (policy: PRIOR_ART.md section 2)
+# topics: P1..P7 = OPEN_PROBLEMS.md problems, IND2 = (Ind2) faithfulness priority,
+#         STAGE3..STAGE5 = stages of Mochizuki's 2026-04 formalization plan, ALL, OTHER
+repo	branch	checked_sha	checked_date	license	toolchain	base	reuse	topics
+lana-agents/iut	main	b4a9966ffe09b5019b57e05b2497972b22799e4a	2026-12-02	Apache-2.0	v4.32.0	upstream	base	ALL
+lana-agents/padic-log-volume	main	9a190da26368465ccf92561bc283fe710ae730f0	2026-12-02	Apache-2.0	v4.32.0	lana-dependency	require	P1,P2,P3
+lana-agents/tempered-fundamental-groups	main	00feee9a070d80d6b57c36461549d14df228a744	2026-12-02	Apache-2.0	v4.32.0	lana-dependency	require	P7
+LANA-Project/iut4-sec1	main	a7551d2f575b7e462cf9e82c587d9c6308e7b15c	2026-12-02	Apache-2.0	v4.32.0	merged-into-upstream	base	P1,P2
+LANA-Project/genl	master	6e9a6543b46a2a02fd7fe7ec8ab203d878f32859	2026-12-02	none	v4.32.0	upstream-of-dependency	cite	P7
+tdupu/iut	main	553076af459e7a401bfee63a4607814d1c854477	2026-12-02	Apache-2.0	v4.32.0	fork-of-upstream	watch	ALL
+turahigashi/iut-explicit-initial-theta	main	a1d1b6c7f076f4b57f9523f23191a20113b46125	2026-12-02	Apache-2.0;CC-BY-4.0(ind2-gap,log-shell-edge)	v4.30.0	standalone	port	IND2,P1,P2,P3,P5,P6,P7
+tommac/cor312-obstruction-lean	main	cf5b70c63b587f46ad32b58bd20e28ea4bf2906c	2026-12-02	MIT(code);CC-BY-4.0(paper)	v4.35.0	standalone	port	IND2,P5,P6
+yygotm/expest-section5-lean	main	858d1715ab1bc1d1ecb01c19c330b9f4be8b1861	2026-12-02	MIT	v4.32.0	standalone	require	P7,STAGE5
+adamrsophie/IUTLean	main	8ea46a2f99687b293a1e80ca6dd57c84f0483a26	2026-12-04	GPL-3.0	v4.36.0	standalone	cite	IND2,P5,P6
+DrAbx123/Formalization-of-Inter-universal-Teichmuller-Theory-IUT-and-abc-conjecture	master	94d50071ff751b18c2213d6c8a90776f793678dc	2026-12-02	Apache-2.0	v4.32.2	standalone	port	P5
+Luminescence10086/Inter-universal-Teichmuller-Theory	main	23c9ecff14efab4f1b4228b600b823912aaeca83	2026-12-02	none	v4.34.0	standalone	cite	P5
+Gogopex/iut-lean	master	7dc5aeb267bc377d6848d260ba7f9289232728df	2026-12-02	Apache-2.0	v4.30.0	standalone	watch	P5
+Takkun-kohinata/IUT_LEAN	main	9d56c46db270896876a83a484f857a7186a2a8bf	2026-12-02	none	v4.31.0	standalone	cite	P5
+MoheetBrain/iut-bridge-audit	main	5098565e7f88e75718344702640d5d769e3f3074	2026-12-02	none	unknown	standalone	cite	P5
+359haskelljunkie/IUT	main	96472438bf22876f88031e0ad4e6ba423eceb345	2026-12-02	none	unknown	standalone	cite	P5
+Krakaur/iut-lean-reference	main	ac713c9e1cb1d1582d16f092e85c7d6658aa3cac	2026-12-02	Apache-2.0;CC-BY-4.0(docs)	v4.28.0	standalone	watch	STAGE3
+n-yamaguchi-0729/AnabelianGeometry	main	a4333174539bf31de33dbf79212cf2d1c59a87d4	2026-12-02	Apache-2.0	v4.36.0	standalone	port	STAGE4
+dagurtomas/AnabelianAlgorithms	main	fc52675549d47e8eeceeba1e1bdd25900ca5b2aa	2026-12-02	Apache-2.0	v4.35.0	standalone	port	STAGE4
+dagurtomas/AnabelianLib	main	d26c34120ea427340d8ee00ff8115e29efc7eb02	2026-12-02	Apache-2.0	v4.32.0-rc1	standalone	port	STAGE4
+laundrevity/anabelian	master	f57ff11b55b0f271215b14b906a268c79858f511	2026-12-02	none	v4.35.0-rc2	standalone	cite	STAGE4
+Ember-Institute/KirtiJoshi-abc	migration/lean-4.33.1-mathlib-0df444a	110a33d878c4c83cbde4c34b1d22c11c2041e7a4	2026-12-02	none	v4.33.1	standalone	watch	OTHER
+wyx66624/ABCConjecture	main	b61d9c46520432f0f1e20c2261af1e64ad3422cd	2026-12-02	none	v4.32.0	standalone	skip	OTHER
+aniimura/ABC	main	997922aa07e69f22f65dd8970f75f6d7f04165bf	2026-12-02	none	unknown	standalone	skip	OTHER
+Shinsuke-Hamaji/acb-proof-lean4-for-iut	main	088cff7bad17672a6ca5b3953d43ad4b5b2f063f	2026-12-02	none	unknown	standalone	skip	OTHER
+CharlesCNorton/iut-verified	main	db713c336831f8047355f2055c406a78227eadea	2026-12-02	none	rocq	standalone	skip	OTHER
+PriestAmbrose/IUT-Corollary3_12-Lean	main	e5d5d204d55bad97fc52c4585f65ee9f58151308	2026-12-02	MIT	v4.28.0	standalone	skip	OTHER
+com-junkawasaki/iut-lean	main	ca4c0ddb93db11752935c2511a8e2860485e83d4	2026-12-02	none	v4.33.0-rc1	standalone	skip	OTHER
+zyh20041227/abc-iut-formal-audit	main	a69c1a41ee4951c4a19e525b58a689b004720015	2026-12-02	none	python	standalone	skip	OTHER
+EpsilonIUTT/ProjectEpsilon	main	13c0dfae18ebd95da9ef80bd2158b99ffe260fdb	2026-12-02	Apache-2.0	none	standalone	skip	OTHER
+# Added 2026-12-04 (PRIOR_ART.md section 6): repositories directly on IUT that the first survey missed.
+adamtopaz/iut_plan	main	396183e44b58ebc6d44de368685da9610756ab70	2026-12-04	none	none	standalone	watch	STAGE3,STAGE4
+AnabLab/kb	main	c6bfdacf33679ba9eb5b78b72118aed6186b98ee	2026-12-04	CC-BY-4.0(content);Apache-2.0(code)	none	standalone	cite	IND2,STAGE4
+manchichi777-ux/iut-cor312-template-bounds	main	a274eb4c6c7335de00f225bf484b8e39d2d8482e	2026-12-04	none	paper	standalone	cite	IND2
+adamtopaz/otriangle	main	4378b1ec2bbca3f2e10665784f85ce305b4c953d	2026-12-04	none	v4.32.0	standalone	cite	STAGE4
+n-yamaguchi-0729/NYLL	main	85d94d1c4ede2fc5ccd78348876dd22a290185e8	2026-12-04	Apache-2.0	v4.36.0	standalone	port	STAGE4
+laichunwing/IUT-Verification	main	31456480bce5b11b40e682c676625f4d41397ddd	2026-12-04	none	sage	standalone	cite	P7,STAGE5
+# Added 2026-12-04: lana-agents repositories that iut does not require.
+lana-agents/padic-hodge	main	c440cf8dae51956befd7f47b0d6db0ecd627c75c	2026-12-04	Apache-2.0	v4.32.0	standalone	watch	STAGE4
+lana-agents/cm-globalization	main	137d6b48de45cc3b1666af82a8f12f4920bb67dc	2026-12-04	Apache-2.0	v4.32.0	standalone	watch	STAGE4
+lana-agents/configuration-spaces	main	718631bc781e4378f08569f25728f589cd074361	2026-12-04	Apache-2.0	v4.32.0	standalone	watch	STAGE4
+lana-agents/generalized-albanese	main	597a7fbaf8a22e7905f91f49d2fb0efdcf919097	2026-12-04	Apache-2.0	v4.32.0	standalone	watch	STAGE4
+lana-agents/prime-counting	main	5dab04d8cf5dca2b6406293be04350434c714bb4	2026-12-04	Apache-2.0	v4.32.0	standalone	watch	P7
+lana-agents/elliptic-reduction	main	d33f935cae5cdd3bb58eeb7446d24df0c276cb21	2026-12-04	Apache-2.0	v4.32.0	standalone	skip	OTHER
+lana-agents/conjugacy-separability	main	96a9a6ca1d7db7e08b65f6a60b4fe6ae4c008a15	2026-12-04	Apache-2.0	v4.32.0	standalone	skip	OTHER
+# Added 2026-12-04: lana-agents dependencies already pinned in lake-manifest.json (checked_sha is the branch head, not the pin).
+lana-agents/tate-curves-theta	main	d1fba94861c886b671f4137ab35e24b7474c9e00	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	IND2,P6
+lana-agents/orbicurve-cores	main	d08559e6c9eba410a1ed102e7f4cc8abfddcbbbc	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/belyi	main	7206d7839b5bb76a08343a2436384ba85e046e0e	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/heights	main	f4379dbccc8cdc4faa894a236d5581a6a635c5b5	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	P7
+lana-agents/pi1	master	ed24c6c773ab38ef87583d0b706519d3b4c9a4c7	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/oka	master	7f2a6241f6db0693605838b5513b5fbafec14783	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/formal-schemes	master	e58ecf04554f14c8d1cc2753136f9d785525df5a	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/continuous-kummer-theory	main	2e4b7bf12b3f5d461b2fc4b4f87b2031734a8337	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/local-class-field-theory	main	a6655a871f92138e486362f08f7df48204f3e985	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	IND2,STAGE4
+lana-agents/weil-curves	main	1cadab4e0a16f6a315a18e52369fbf45048ec503	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/elliptic-curves	main	e70086a9c442dcfe76152fa03777091c50985d43	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	P7
+lana-agents/curves-jacobian	main	cb06131f27cee48bd78d8776f67228f36eef6222	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	STAGE4
+lana-agents/genl	master	179e26f6f7becc379b32ea526aaf7fb8ae81441a	2026-12-04	Apache-2.0	v4.32.0	lana-dependency	require	P7
+# Added 2026-12-04: related work, watched or cited.
+katobungen/LANA_report_202607	main	293bdd89463473ae13d40834d70fb4b7ba81da1f	2026-12-04	none	none	standalone	cite	OTHER
+competemath/tengoku	main	4278ae6274809344af6d91485aa4ab01768b226c	2026-12-04	Apache-2.0	v4.34.0-rc2	standalone	watch	OTHER
+TauCetiProject/TauCeti	main	5947ee3c22fa4df4a52bd5116217d409d4dc024f	2026-12-04	Apache-2.0	v4.37.0-rc1	standalone	port	P7
+roed-math/gq2-lean	master	3c7b1abaf04ec8424decc2b1eb1b91bfe0ce5a33	2026-12-04	Apache-2.0	v4.31.0-rc2	standalone	watch	P3
+bblnt/IUT-Effective-Bounds	main	66d82c59107da74ed1e545fdf48dd8cd8d6250c8	2026-12-04	none	python	standalone	cite	STAGE5
+sfingali/joshi-abc-formalization	main	645d91d561c8fd572af68d8e2be316e7cd5f4e4d	2026-12-04	none	v4.28.0	standalone	watch	OTHER
+# Added 2026-12-05: sources and screened search results. See prior-art/reviews.md.
+laichunwing/IUT-III-Corollary-312-Database	main	2395240e86c15d44ad35ea9d810aff1cd8d850d8	2026-12-05	none	python	standalone	cite	P7,STAGE5
+DrAbx123/iut-lean	master	02ab3deda6b296f74257138c28ff25ecb51aac67	2026-12-05	Apache-2.0	v4.30.0	standalone	port	STAGE4
+TalaatHarb/abc	master	41d3680b160851e09c3f1c9e1a5ab9e1d0c21f77	2026-12-05	unverified	docs	standalone	skip	OTHER
+telleroutlook/abc-conjecture-verification	main	b692fc6f980a869970ee90af98e6e56d67ee3264	2026-12-05	unverified	python	standalone	skip	OTHER
+Magnus-Gille/abc-conjecture	main	2e3c38af48d25046bf8345ba68e968b8df77b313	2026-12-05	MIT	v4.32.2	standalone	skip	OTHER
+adrianvalentim/Mochizuki-ABC-formalization	main	0cf5c74abc0b2b83319e61f7ce75912fd0d48387	2026-12-12	Apache-2.0(own);vendored-separate	v4.32.0	vendored-iut	cite	IND2

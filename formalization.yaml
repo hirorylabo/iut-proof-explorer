@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Modified by IUT Proof Explorer to identify the independent fork and its results.
 # formalization.yaml (v0.4): repo-root metadata for this formalization,
 # following https://github.com/mathlib-initiative/formalization.yaml
 
 version: "v0.4"
 
 project:
-  name: "iut"
+  name: "IUT Proof Explorer"
   description: >-
-    The IUT-specific part of the LANA ABC programme, in Lean 4 / Mathlib. It does NOT verify
-    inter-universal Teichmüller theory. Its main theorem, Iut.classicalABC_of_variant, is the
+    Independent research fork of lana-agents/iut in Lean 4 and Mathlib. It compares
+    log-volume gaps for different automorphism families on the same initial Θ-data.
+    It does not verify inter-universal Teichmüller theory. The inherited theorem
+    Iut.classicalABC_of_variant is the
     implication "a project-owner-specified variant of IUT III, Corollary 3.12 implies the
     classical ABC conjecture": the variant (Iut.Cor312VariantHolds, quantified over exactly the
     initial Θ-data of IUT I, Definition 3.1) is a hypothesis, and the implication is proved along
@@ -25,11 +28,12 @@ project:
     (Comparator/Challenge.lean) states that the hypothesis of the main theorem implies the
     official ABC statement of google-deepmind/formal-conjectures.
   authors:
+    - "IUT Proof Explorer contributors"
     - "Claude (Anthropic)"
     - "LANA Project"
     - "Dagur Asgeirsson"
   responsible_maintainers:
-    - "Christian Merten"
+    - "hirorylabo"
   license: "Apache-2.0"
 
 sources:
@@ -102,6 +106,9 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
+  - id: "https://github.com/lana-agents/iut"
+    relationship: "builds-on"
+    note: "Baseline b4a9966ffe09b5019b57e05b2497972b22799e4a. The upstream metadata names Christian Merten as upstream maintainer."
   - id: "https://github.com/lana-agents/genl"
     relationship: "builds-on"
     note: "Heights and [GenEll] Theorem 2.1 (height formalism, ABC target)."
@@ -130,7 +137,10 @@ classification:
 
 status:
   scope: >-
-    Conditional. The main theorem Iut.classicalABC_of_variant proves the implication
+    For each D : InitialThetaData, the enlarged tensorAut gap is positive and the
+    openStableAutFamily gap is zero. The comparison to the image of Ism on the factors
+    remains open. Results about Thm311Package and EtaAlg concern those models.
+    The inherited conditional theorem Iut.classicalABC_of_variant proves the implication
     "Corollary 3.12 variant => classical ABC": its only hypothesis h312 : Iut.Cor312VariantHolds
     (the project-owner-specified variant of IUT III, Corollary 3.12, quantified over exactly the
     initial Θ-data of IUT I, Definition 3.1) is ASSUMED, NOT PROVED, and proving it is out of
@@ -144,6 +154,16 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "Iut.WallEquiv.gap_pos"
+      file: "Iut/WallEquiv/Ind2Orbit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "Iut.WallEquiv.Ind2Fidelity.gapOpenStable_eq_zero"
+      file: "Iut/WallEquiv/Ind2Fidelity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
     - declaration: "Iut.classicalABC_of_variant"
       file: "Iut/MainTheorem.lean"
       sorry_count: 0
@@ -227,8 +247,8 @@ automation:
       prompting_notes: >-
         Human input consisted of high-level task descriptions and scope decisions.
   notes: >-
-    Agents were run with orchestra; project management (issues, status) was done in taxis;
-    Claude was the coding agent.
+    The listed automation describes the inherited LANA baseline. For the fork's
+    agent-assisted work and the checks performed on each result, see RESEARCH.md.
 
 fidelity:
   divergences: >-
@@ -258,8 +278,9 @@ review:
   status: "agent-reviewed"
   reviewers: ["Claude (Anthropic)"]
   notes: >-
-    The formalization has only been reviewed by Claude; it has not been reviewed by a human.
-    All results are machine-checked by the Lean kernel (axioms as listed under status); the main
+    The listed reviewer is inherited from the upstream record. No independent human
+    review of this fork is claimed. See RELEASE_NOTES.md for the Lean 4.32.0 kernel
+    limitation and RESEARCH.md for the axiom checks. The inherited main
     theorem is conditional on the Corollary 3.12 variant h312, which is a hypothesis and is not
     proved. The comparator challenge Comparator/Challenge.lean states, as
     Iut.abc_of_cor312Variant : Iut.Cor312VariantHolds → ABC, that h312 implies the definition

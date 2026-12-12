@@ -14,8 +14,7 @@ Mochizuki’s *Inter-universal Teichmüller Theory IV*.
 ## Project overview
 
 - Lean/mathlib: Lean 4.32.0, mathlib v4.32.0.
-- Source: `references/iut4.pdf`; Section 1 extraction:
-  `references/iut4-section1.txt`.
+- Source in this distribution is linked in the [IUT IV reading guide](../references/README.md).
 - Main library: `Iut4Sec1/`, imported by `Iut4Sec1.lean`.
 - Planned auxiliary products: `blueprint-verso/` and `Comparator/`.
 - Trust boundary: no global axioms. Theorem 1.10 will take explicit structures

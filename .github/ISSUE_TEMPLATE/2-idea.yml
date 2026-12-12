@@ -1,0 +1,39 @@
+name: Propose an idea or a route
+description: Suggest an approach, a new sub-lemma or a new problem before anyone writes Lean for it.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Related problem in OPEN_PROBLEMS.md
+      options:
+        - P1
+        - P2
+        - P3
+        - P4
+        - P5
+        - P6
+        - P7
+        - P8
+        - New problem
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: The statement or route, with its hypotheses. Prose is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Why it might work, and what would refute it
+    validations:
+      required: true
+  - type: textarea
+    id: prior
+    attributes:
+      label: Prior work (optional)
+      description: Papers, other repositories, or entries in PRIOR_ART.md and RESEARCH.md that you compared.

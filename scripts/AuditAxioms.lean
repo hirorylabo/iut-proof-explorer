@@ -44,12 +44,12 @@ private def sortNames (names : Array Name) : Array Name :=
   names.qsort fun left right => left.toString < right.toString
 
 private def renderNames (names : Array Name) : String :=
-  String.intercalate "\n" ((sortNames names).toList.map Name.toString) ++ "\n"
+  String.intercalate "\n" (names.toList.map Name.toString) ++ "\n"
 
 private def writeSelectedNames (names : Array Name) : CommandElabM Unit := do
   let some output ← IO.getEnv "IUT4_SEC1_AUDIT_OUTPUT" |
     throwError "IUT4_SEC1_AUDIT_OUTPUT is required in manifest mode"
-  IO.FS.writeFile output (renderNames names)
+  IO.FS.writeFile output (renderNames (sortNames names))
 
 run_cmd do
   let mode ← IO.getEnv "IUT4_SEC1_AUDIT_MODE"
@@ -62,6 +62,8 @@ run_cmd do
       let declarations := sortNames (← visitedDeclarations)
       if declarations.isEmpty then
         throwError "all-public audit selected no Iut4Sec1 declarations"
+      if let some visitedOutput ← IO.getEnv "IUT4_SEC1_AUDIT_VISITED_OUTPUT" then
+        IO.FS.writeFile visitedOutput (renderNames declarations)
       let mut violations : Array (Name × Array Name) := #[]
       logInfo "declaration\tlogical dependencies"
       for declName in declarations do

@@ -1,0 +1,15 @@
+# Files containing known inputs to local questions. A new result can appear anywhere else.
+repo	topics	path
+lana-agents/iut	IND2	Iut/Concrete/LocalConstruct/IndAut.lean
+lana-agents/padic-log-volume	P1,P2	PadicLogVolume/TraceDuality.lean
+lana-agents/local-class-field-theory	IND2,STAGE4	LocalClassFieldTheory/Reciprocity/ExistenceTheorem.lean
+turahigashi/iut-explicit-initial-theta	IND2,P3	log-shell-edge/README.md
+tommac/cor312-obstruction-lean	P6	anc/lean/Cor312Obstruction/LanaBridge.lean
+yygotm/expest-section5-lean	P7,STAGE5	README.md
+TauCetiProject/TauCeti	P7	TauCeti/NumberTheory/AbcConjecture.lean
+TauCetiProject/TauCeti	P7	TauCeti/AlgebraicGeometry/EllipticCurve/FreyCurve/Abc.lean
+n-yamaguchi-0729/NYLL	STAGE4	Nyll/AbelianVarieties/Reduction/HenselianDivisionLift.lean
+n-yamaguchi-0729/AnabelianGeometry	STAGE4	Nyll/AbelianVarieties/Reduction/HenselianDivisionLift.lean
+DrAbx123/iut-lean	STAGE4	Iut/Foundations/SourceTemperedFiniteRecovery.lean
+adrianvalentim/Mochizuki-ABC-formalization	IND2	lean/MochizukiABC/IsmNormLattice.lean
+adrianvalentim/Mochizuki-ABC-formalization	IND2	lean/MochizukiABC/FixedIsmPacket.lean
