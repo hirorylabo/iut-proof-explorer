@@ -2,6 +2,8 @@
 
 [English](../.github/README.md) · [研究記録](../RESEARCH.md) · [未解決問題](../OPEN_PROBLEMS.md) · [リリースノート](../RELEASE_NOTES.md)
 
+図つきの説明は [フロントページの日本語](../.github/README.md#日本語) と [技術文書の日本語](../README.md#日本語) にあります。
+
 IUT Proof Explorer は、宇宙際タイヒミュラー理論（IUT）の一部を Lean 4 で調べる独立した研究プロジェクトです。[LANA の形式化](https://github.com/lana-agents/iut/tree/b4a9966ffe09b5019b57e05b2497972b22799e4a)を土台に、対数体積の二つの評価の差が、許す自己同型の範囲によってどう変わるかを調べています。
 
 ## 何が分かったか
