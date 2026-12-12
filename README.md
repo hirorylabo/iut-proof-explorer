@@ -26,7 +26,7 @@ flowchart TB
     subgraph libs ["Lean 4 libraries"]
       iutlib["Iut library"]
       sec1["Iut4Sec1 library"]
-      walleq["Iut/WallEquiv modules added in this fork"]
+      walleq["11 modules this fork added under Iut/WallEquiv"]
     end
     subgraph compbox ["Comparator"]
       challenge["Challenge declares the target statement"]
@@ -63,15 +63,16 @@ flowchart TB
   class leanpin,upstream,mathlibcache,lakerelease,iutlib,sec1,walleq,setupNode,fetchpy,audits,fullgate,docrecs infra
   class challenge,solution conditional
   class pytests tests
-  style inputs fill:#f8fafc,stroke:#64748b
-  style libs fill:#f8fafc,stroke:#94a3b8
-  style compbox fill:#fffbeb,stroke:#b45309
-  style tooling fill:#f8fafc,stroke:#94a3b8
+  style repobox fill:none,stroke:#64748b
+  style inputs fill:none,stroke:#64748b
+  style libs fill:none,stroke:#94a3b8
+  style compbox fill:none,stroke:#b45309
+  style tooling fill:none,stroke:#94a3b8
 ```
 
 Slate is repository machinery. Amber is the Comparator pair, whose proved statement is a conditional implication. Indigo is the Python regression tests. Arrows here are build inputs, script steps, or where a declaration lives. They are not logical implications.
 
-Lean and Mathlib stay on `v4.32.0`. The libraries `Iut` and `Iut4Sec1`, the initial Θ-data, and the conditional ABC implication come from the pinned LANA baseline. This fork adds the `Iut/WallEquiv` modules. `local_check.sh setup` fetches the Mathlib cache and the public GitHub release `lake-cache`, checks SHA-256 manifests, and unpacks prebuilt outputs. A restored `.olean` file is not rechecked by the kernel. Python regression tests under `scripts/` exercise lake-cache fetch and setup. `cloud_ci.sh` is the full gate. The comparator config permits only `propext`, `Quot.sound`, and `Classical.choice`.
+Lean and Mathlib stay on `v4.32.0`. The libraries `Iut` and `Iut4Sec1`, the initial Θ-data, and the conditional ABC implication come from the pinned LANA baseline. This fork adds eleven modules to `Iut/WallEquiv/`, a directory that the baseline already contains. `local_check.sh setup` fetches the Mathlib cache and the public GitHub release `lake-cache`, checks the SHA-256 manifest of `lake-cache`, and unpacks prebuilt outputs. A restored `.olean` file is not rechecked by the kernel. Python regression tests under `scripts/` exercise lake-cache fetch and setup. `cloud_ci.sh` is the full gate. The comparator config permits only `propext`, `Quot.sound`, and `Classical.choice`.
 
 ### Verification boundary
 
@@ -114,10 +115,10 @@ flowchart LR
   class classicalAbc,officialAbc conditional
   class step4,gapIsm,variantHolds,wallOpen,abcOpen,iutOpen unproved
   class modelNames model
-  style provedBox fill:#f0fdf4,stroke:#047857
-  style implBox fill:#fffbeb,stroke:#b45309
-  style unprovedBox fill:#fef2f2,stroke:#b91c1c
-  style modelBox fill:#eef2ff,stroke:#4338ca
+  style provedBox fill:none,stroke:#047857
+  style implBox fill:none,stroke:#b45309
+  style unprovedBox fill:none,stroke:#b91c1c
+  style modelBox fill:none,stroke:#4338ca
 ```
 
 | Color | Meaning |
@@ -152,8 +153,8 @@ flowchart LR
   classDef nav fill:#f8fafc,stroke:#475569,color:#0f172a
   class leanwork explorer
   class records,iuttrack,snapshot nav
-  style expBox fill:#eef2ff,stroke:#4338ca
-  style navBox fill:#f8fafc,stroke:#475569
+  style expBox fill:none,stroke:#4338ca
+  style navBox fill:none,stroke:#475569
 ```
 
 [ABC Proof Navigator](https://github.com/hirorylabo/abc-proof-navigator) is a separate research map of approaches to the abc conjecture. Its claims, sources, and tasks are YAML records checked with Python. It keeps a constant-bound formulation and a finite-exceptional-set formulation separate. The [IUT guide](https://github.com/hirorylabo/abc-proof-navigator/blob/main/IUT.md) indexes the two gap theorems, the open Problem 8(c) step 4, and the conditional implication in this repository, from `Cor312VariantHolds` to the finiteness formulation. The premise remains open. Navigator does not verify IUT and does not prove the abc conjecture. Its snapshot check reads committed Git objects from a pinned checkout and compares pins and declaration spellings. It does not establish types or logical dependencies. Lean work on this formalization stays in this repository. Navigator's code is Apache-2.0. Its data and documents are CC BY 4.0. Arrows in the map are indexing and that snapshot check, not a proof dependence.
@@ -171,7 +172,7 @@ flowchart TD
   parallelFetch["Fetch in parallel"]
   mathlibGet["lake exe cache get"]
   cacheFetch["lake_cache_fetch.py from release lake-cache"]
-  checked["SHA-256 manifest check"]
+  checked["SHA-256 manifest check of lake-cache"]
   installed["Install Mathlib and unpack LANA outputs and Iut"]
   noBuild["lake build --no-build"]
   axiomPrint["Print axioms of the two gap theorems"]
@@ -186,7 +187,7 @@ flowchart TD
   already -->|"download archives"| parallelFetch
   parallelFetch --> mathlibGet
   parallelFetch --> cacheFetch
-  mathlibGet --> checked
+  mathlibGet --> installed
   cacheFetch --> checked
   checked --> installed
   installed --> noBuild
@@ -1484,7 +1485,7 @@ flowchart TB
     subgraph libs ["Lean 4 のライブラリ"]
       iutlib["Iut ライブラリ"]
       sec1["Iut4Sec1 ライブラリ"]
-      walleq["このフォークが加えた Iut/WallEquiv"]
+      walleq["このフォークが Iut/WallEquiv に加えた 11 モジュール"]
     end
     subgraph compbox ["Comparator"]
       challenge["Challenge は目標の文を宣言する"]
@@ -1521,15 +1522,16 @@ flowchart TB
   class leanpin,upstream,mathlibcache,lakerelease,iutlib,sec1,walleq,setupNode,fetchpy,audits,fullgate,docrecs infra
   class challenge,solution conditional
   class pytests tests
-  style inputs fill:#f8fafc,stroke:#64748b
-  style libs fill:#f8fafc,stroke:#94a3b8
-  style compbox fill:#fffbeb,stroke:#b45309
-  style tooling fill:#f8fafc,stroke:#94a3b8
+  style repobox fill:none,stroke:#64748b
+  style inputs fill:none,stroke:#64748b
+  style libs fill:none,stroke:#94a3b8
+  style compbox fill:none,stroke:#b45309
+  style tooling fill:none,stroke:#94a3b8
 ```
 
 灰色はリポジトリの仕組み、黄色は Comparator の対、藍色は Python の回帰テストです。黄色は、証明されている文が条件付きの含意であることを示します。この図の矢印は、ビルドの入力、スクリプトの手順、宣言の場所です。論理的な含意ではありません。
 
-`Iut` と `Iut4Sec1`、初期 Θ データ、ABC への条件付きの含意は、固定した LANA の基線から来ています。このフォークが加えるのは `Iut/WallEquiv` です。`local_check.sh setup` は Mathlib キャッシュと公開リリース `lake-cache` を取得し、SHA-256 を照合して、コンパイル済みの出力を展開します。復元した `.olean` を Lean のカーネルは再検査しません。`scripts/` の Python 回帰テストは、lake-cache の取得と setup を検査します。`cloud_ci.sh` が全検査です。Comparator が許す公理は `propext`、`Quot.sound`、`Classical.choice` だけです。
+`Iut` と `Iut4Sec1`、初期 Θ データ、ABC への条件付きの含意は、固定した LANA の基線から来ています。このフォークは、基線にすでにある `Iut/WallEquiv/` に 11 のモジュールを加えています。`local_check.sh setup` は Mathlib キャッシュと公開リリース `lake-cache` を取得し、`lake-cache` の SHA-256 マニフェストを照合して、コンパイル済みの出力を展開します。復元した `.olean` を Lean のカーネルは再検査しません。`scripts/` の Python 回帰テストは、lake-cache の取得と setup を検査します。`cloud_ci.sh` が全検査です。Comparator が許す公理は `propext`、`Quot.sound`、`Classical.choice` だけです。
 
 ### 検証の境界
 
@@ -1572,10 +1574,10 @@ flowchart LR
   class classicalAbc,officialAbc conditional
   class step4,gapIsm,variantHolds,wallOpen,abcOpen,iutOpen unproved
   class modelNames model
-  style provedBox fill:#f0fdf4,stroke:#047857
-  style implBox fill:#fffbeb,stroke:#b45309
-  style unprovedBox fill:#fef2f2,stroke:#b91c1c
-  style modelBox fill:#eef2ff,stroke:#4338ca
+  style provedBox fill:none,stroke:#047857
+  style implBox fill:none,stroke:#b45309
+  style unprovedBox fill:none,stroke:#b91c1c
+  style modelBox fill:none,stroke:#4338ca
 ```
 
 | 色 | 意味 |
@@ -1610,8 +1612,8 @@ flowchart LR
   classDef nav fill:#f8fafc,stroke:#475569,color:#0f172a
   class leanwork explorer
   class records,iuttrack,snapshot nav
-  style expBox fill:#eef2ff,stroke:#4338ca
-  style navBox fill:#f8fafc,stroke:#475569
+  style expBox fill:none,stroke:#4338ca
+  style navBox fill:none,stroke:#475569
 ```
 
 [ABC Proof Navigator](https://github.com/hirorylabo/abc-proof-navigator) は、ABC 予想への取り組みをたどる、別の研究地図です。主張、出典、課題は YAML で、Python で検査します。定数を使って述べる形と、例外が有限個だと述べる形は、別の記録です。[IUT 分野の読み方](https://github.com/hirorylabo/abc-proof-navigator/blob/main/IUT.md) は、二つの差の定理、未解決の問題8(c)手順4、およびこのリポジトリの条件付きの含意を索引します。その含意は `Cor312VariantHolds` から、例外が有限個であるという定式化へ進む記録です。仮定は未解決です。Navigator は IUT 全体を検証せず、ABC 予想を証明しません。スナップショット照合は、固定したチェックアウトのコミット済み Git オブジェクトを読み、ピンと宣言の綴りを比べます。型や論理的な依存関係は決められません。この形式化の Lean の作業は、このリポジトリで行います。Navigator のコードは Apache-2.0、データと文書は CC BY 4.0 です。図の矢印は索引と照合であり、証明の依存関係ではありません。
@@ -1629,7 +1631,7 @@ flowchart TD
   parallelFetch["並列に取得する"]
   mathlibGet["lake exe cache get"]
   cacheFetch["リリース lake-cache を lake_cache_fetch.py で取得"]
-  checked["SHA-256 のマニフェスト照合"]
+  checked["lake-cache の SHA-256 マニフェスト照合"]
   installed["Mathlib の導入と LANA および Iut の展開"]
   noBuild["lake build --no-build"]
   axiomPrint["二つの差の定理の公理を表示する"]
@@ -1644,7 +1646,7 @@ flowchart TD
   already -->|"アーカイブを取得する"| parallelFetch
   parallelFetch --> mathlibGet
   parallelFetch --> cacheFetch
-  mathlibGet --> checked
+  mathlibGet --> installed
   cacheFetch --> checked
   checked --> installed
   installed --> noBuild
